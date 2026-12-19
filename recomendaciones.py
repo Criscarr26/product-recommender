@@ -45,6 +45,9 @@ def suggest_products(customer_id, customer_product, similarity_df, top_n=5):
     # Excluye únicamente los productos ya comprados
     scores = scores[~scores.index.isin(purchased)]
 
+    # Una similitud de 0 significa que nadie en común los compró: no es una sugerencia
+    scores = scores[scores > 0]
+
     return scores.sort_values(ascending=False).head(top_n)
 
 
@@ -52,5 +55,6 @@ if __name__ == "__main__":
     customer_product, similarity_df = build_matrices(DATA)
     for customer in customer_product.index:
         print(f"Recomendaciones para el cliente {customer}:")
-        print(suggest_products(customer, customer_product, similarity_df))
+        suggestions = suggest_products(customer, customer_product, similarity_df)
+        print(suggestions if not suggestions.empty else "Sin datos suficientes para recomendar")
         print()

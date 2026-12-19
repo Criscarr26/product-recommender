@@ -13,6 +13,7 @@ most similar to what the customer already bought.
    are similar if the same customers buy them.
 3. For a given customer, the similarities of every product with everything they
    already bought are summed, previous purchases are excluded and the top 5 are returned.
+   Products with no customers in common score 0 and are never suggested.
 
 ## Usage
 
@@ -31,6 +32,19 @@ from recomendaciones import build_matrices, suggest_products
 customer_product, similarity_df = build_matrices(my_data)
 print(suggest_products(customer_id, customer_product, similarity_df))
 ```
+
+## Tests
+
+```bash
+pip install pytest
+python -m pytest -q
+```
+
+## Limitations
+
+The bundled data is a six-row toy example, so there is no offline evaluation (precision@k)
+yet. A customer who shares no products with others gets no recommendation: the classic
+cold-start problem of collaborative filtering.
 
 ## License
 
